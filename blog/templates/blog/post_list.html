@@ -1,21 +1,63 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Blog Saya</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Django Blog</title>
+
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
 </head>
+
 <body>
 
-    <h1>Blog Saya</h1>
+    <header>
+        <div class="container">
+            <h1>
+                <a href="{% url 'post_list' %}">
+                    Django Blog
+                </a>
+            </h1>
+        </div>
+    </header>
 
-    <h2>Selamat Datang di Blog Saya</h2>
+    <main class="container">
 
-    <p>Ini adalah website blog pertama saya menggunakan Django.</p>
+        {% for post in posts %}
 
-    <hr>
+            <article class="post">
 
-    <h3>Daftar Postingan</h3>
+                <h2>
+                    <a href="{% url 'post_detail' pk=post.pk %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
 
-    <p>Belum ada postingan.</p>
+                <p>
+                    {{ post.text }}
+                </p>
+
+                <p class="date">
+                    Dibuat pada: {{ post.created_date }}
+                </p>
+
+                <a class="btn" href="{% url 'post_edit' pk=post.pk %}">
+                    Edit
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="post">
+                <p>Belum ada postingan.</p>
+            </div>
+
+        {% endfor %}
+
+    </main>
 
 </body>
 </html>
