@@ -14,3 +14,6 @@ Panduan singkat **Deployment ke PythonAnywhere (Modul 11)** untuk menjalankan pr
    ```bash
    pip3.10 install --user pythonanywhere
  pa_autoconfigure_django.py --python=3.10 https://github.com/sasaa76/proyek-django43.git
+git add README.md
+git commit -m "docs: merapikan penutup blok kode di README.md"
+git push origin feature/modul-11
